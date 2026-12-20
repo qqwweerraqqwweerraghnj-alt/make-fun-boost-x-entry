@@ -30,6 +30,10 @@ if (handles.size !== 1) {
   throw new Error("All posts must come from one X account");
 }
 
+if (new Set(data.posts).size !== data.posts.length) {
+  throw new Error("POSTS.json must not name the same post twice");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const summary = [
