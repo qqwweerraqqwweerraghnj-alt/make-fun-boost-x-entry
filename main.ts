@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 type PostsFile = { posts: string[] };
 
-const raw = readFileSync(join(process.cwd(), "POSTS.json"), "utf8");
+const raw = readFileSync(new URL("./POSTS.json", import.meta.url), "utf8");
 const data = JSON.parse(raw) as PostsFile;
 
 if (!Array.isArray(data.posts) || data.posts.length < 1 || data.posts.length > 4) {
